@@ -21,10 +21,12 @@ def init_db():
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     temperature REAL,
                     humidity REAL,
+                    soil INTEGER,
                     timestamp TEXT
                 )''')
     conn.commit()
     conn.close()
+
 
 init_db()
 
@@ -34,31 +36,32 @@ def health():
 
 @app.route("/data", methods=["GET", "POST"])
 def receive_data():
-    # Optional API key enforcement
     if API_KEY:
         key = request.args.get("key") or request.headers.get("X-API-Key")
         if key != API_KEY:
             return "unauthorized", 401
 
-    # Accept JSON or query params
     if request.method == "POST" and request.is_json:
         payload = request.get_json(silent=True) or {}
         temp = payload.get("temp")
         hum = payload.get("hum")
+        soil = payload.get("soil")
         ts = payload.get("ts")
     else:
         temp = request.args.get("temp", type=float)
         hum = request.args.get("hum", type=float)
+        soil = request.args.get("soil", type=int)
         ts = request.args.get("ts")
 
-    if temp is None or hum is None:
-        return "missing temp or hum", 400
+    if temp is None or hum is None or soil is None:
+        return "missing temp/hum/soil", 400
 
     try:
         temp = float(temp)
         hum = float(hum)
+        soil = int(soil)
     except Exception:
-        return "bad temp/hum format", 400
+        return "bad format", 400
 
     if ts:
         timestamp = ts
@@ -68,13 +71,13 @@ def receive_data():
     conn = get_conn()
     c = conn.cursor()
     c.execute(
-        "INSERT INTO sensor_data (temperature, humidity, timestamp) VALUES (?, ?, ?)",
-        (temp, hum, timestamp),
+        "INSERT INTO sensor_data (temperature, humidity, soil, timestamp) VALUES (?, ?, ?, ?)",
+        (temp, hum, soil, timestamp),
     )
     conn.commit()
     conn.close()
 
-    return jsonify({"status": "ok", "temp": temp, "hum": hum, "timestamp": timestamp})
+    return jsonify({"status": "ok", "temp": temp, "hum": hum, "soil": soil, "timestamp": timestamp})
 
 @app.route("/latest")
 def latest():
