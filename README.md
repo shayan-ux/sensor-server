@@ -1,3 +1,9 @@
+# Greenhouse Sensor Projects
+
+**[Greenhouse Monitor](greenhouse-monitor/)** includes an ESP32 Arduino sketch, a Flask and SQLite telemetry service, and a dashboard with demo and live modes. The dashboard and API were tested with simulated data. Firmware compilation and hardware validation are pending.
+
+The original Flask server documentation follows.
+
 
 # Sensor Server on Railway (Flask)
 
