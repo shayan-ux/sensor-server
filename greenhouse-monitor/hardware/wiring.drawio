@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Prototype wiring" id="greenhouse-wiring">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="920" pageHeight="610">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Greenhouse monitor wiring" style="text;html=0;align=left;verticalAlign=middle;fontColor=#193c30;fontSize=24;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="27" y="22" width="400" height="40" />
+        </mxCell>
+        <mxCell id="controller" value="ESP32 Dev Module&#10;3.3 V logic" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0f7ef;strokeColor=#81a792;fontColor=#173c30;fontSize=14;fillColor=#dcefd9;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="340" y="200" width="220" height="140" />
+        </mxCell>
+        <mxCell id="sht" value="SHT20 breakout&#10;VCC: 3V3  |  GND: logic ground" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0f7ef;strokeColor=#81a792;fontColor=#173c30;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="25" y="125" width="230" height="65" />
+        </mxCell>
+        <mxCell id="soil" value="Capacitive soil probe&#10;VCC: 3V3  |  GND: logic ground" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0f7ef;strokeColor=#81a792;fontColor=#173c30;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="25" y="325" width="230" height="65" />
+        </mxCell>
+        <mxCell id="alarm" value="Alarm LED / buzzer driver" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0f7ef;strokeColor=#81a792;fontColor=#173c30;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="645" y="100" width="235" height="65" />
+        </mxCell>
+        <mxCell id="pump" value="Pump driver → DC pump" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0f7ef;strokeColor=#81a792;fontColor=#173c30;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="645" y="245" width="235" height="65" />
+        </mxCell>
+        <mxCell id="fan" value="Fan driver → DC fan" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0f7ef;strokeColor=#81a792;fontColor=#173c30;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="645" y="395" width="235" height="65" />
+        </mxCell>
+        <mxCell id="e1" value="SDA 21 / SCL 22" source="sht" target="controller" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=none;strokeColor=#557568;fontColor=#26483b;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="ADC1 GPIO34" source="soil" target="controller" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=none;strokeColor=#557568;fontColor=#26483b;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="GPIO25" source="controller" target="alarm" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=none;strokeColor=#557568;fontColor=#26483b;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="GPIO26" source="controller" target="pump" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=none;strokeColor=#557568;fontColor=#26483b;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="GPIO27" source="controller" target="fan" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=none;strokeColor=#557568;fontColor=#26483b;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="Logic-level connections only. See wiring.md for pull-ups, pull-down, driver power and bench checks." style="text;html=0;align=left;verticalAlign=middle;fontColor=#193c30;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="27" y="505" width="855" height="45" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

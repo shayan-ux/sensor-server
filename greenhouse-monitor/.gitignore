@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+instance/
+*.db
+*.sqlite3
+.env
+firmware/GreenhouseMonitor/secrets.h

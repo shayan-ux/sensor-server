@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greenhouse Monitor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <script defer src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">❋</span> Greenhouse Monitor</div>
+    <div class="segmented" aria-label="Data source">
+      <button data-mode="demo" aria-pressed="true">Demo</button>
+      <button data-mode="live" aria-pressed="false">Live device</button>
+    </div>
+  </header>
+  <main>
+    <div class="heading">
+      <div><h1>Greenhouse overview</h1><p id="subtitle">Showing simulated sensor readings.</p></div>
+      <div class="status" id="status" role="status"><i></i><span>Loading readings</span></div>
+    </div>
+    <section class="metrics" aria-label="Latest readings">
+      <article class="card metric"><span class="metric-icon temp" aria-hidden="true">☀</span><h2>Air temperature</h2><p><strong id="temperature">—</strong><span> °C</span></p><small>High at 32 °C</small></article>
+      <article class="card metric"><span class="metric-icon humidity" aria-hidden="true">◈</span><h2>Air humidity</h2><p><strong id="humidity">—</strong><span>%</span></p><small>Relative humidity</small></article>
+      <article class="card metric"><span class="metric-icon soil" aria-hidden="true">◒</span><h2>Soil moisture</h2><p><strong id="soil">—</strong><span>%</span></p><small>Dry at 30% or below</small></article>
+    </section>
+    <div class="details">
+      <section class="card trends">
+        <div class="section-head"><div><h2>Sensor history</h2><p id="history-caption">Recent readings</p></div>
+          <label class="sr-only" for="metric">Sensor</label>
+          <select id="metric"><option value="temperature">Temperature</option><option value="humidity">Air humidity</option><option value="soil">Soil moisture</option></select>
+        </div>
+        <div class="plot"><canvas id="chart" role="img" aria-label="Sensor history chart"></canvas><p id="chart-empty" hidden>No sensor readings yet.</p></div>
+      </section>
+      <aside class="card conditions">
+        <h2>Alerts</h2>
+        <ul id="alerts" aria-live="polite"></ul>
+        <h2 class="outputs-heading">Device outputs</h2>
+        <div class="output"><span>Pump</span><span class="output-state" id="pump">—</span></div>
+        <div class="output"><span>Ventilation fan</span><span class="output-state" id="fan">—</span></div>
+      </aside>
+    </div>
+    <section class="card table-card">
+      <div class="section-head"><h2>Recent readings</h2></div>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Local time</th><th scope="col">Temperature</th><th scope="col">Humidity</th><th scope="col">Soil moisture</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </section>
+  </main>
+</body>
+</html>

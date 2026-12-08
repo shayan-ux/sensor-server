@@ -1,0 +1,15 @@
+net,from,to
+SHT20_SDA,ESP32 GPIO21,SHT20 SDA
+SHT20_SCL,ESP32 GPIO22,SHT20 SCL
+SOIL_ADC,ESP32 GPIO34,Soil probe analog output
+SOIL_ADC,ESP32 GPIO34,100 kΩ pull-down to GND
+ALARM,ESP32 GPIO25,Alarm LED resistor or driver input
+PUMP_CMD,ESP32 GPIO26,Pump driver logic input
+FAN_CMD,ESP32 GPIO27,Fan driver logic input
+3V3,ESP32 3V3,SHT20 VCC
+3V3,ESP32 3V3,Soil probe VCC
+LOGIC_GND,ESP32 GND,SHT20 GND
+LOGIC_GND,ESP32 GND,Soil probe GND
+LOGIC_GND,ESP32 GND,Alarm LED or driver ground
+LOGIC_GND,ESP32 GND,Non-isolated pump driver logic ground
+LOGIC_GND,ESP32 GND,Non-isolated fan driver logic ground
